@@ -30,7 +30,7 @@ LeadDesk Mini is a purpose-built lead management platform designed exclusively f
 | **Language** | TypeScript |
 | **Styling** | Tailwind CSS + Custom Material Design 3 tokens |
 | **Authentication** | BetterAuth (session-based + Google OAuth) |
-| **Database** | MongoDB with Prisma ORM |
+| **Database** | PostgreSQL with Prisma ORM |
 | **Email** | Resend / Nodemailer for transactional alerts |
 | **Forms** | React Hook Form + Zod validation |
 | **Typography** | Playfair Display (serif) + Inter (sans-serif) |
@@ -44,7 +44,7 @@ LeadDesk Mini is a purpose-built lead management platform designed exclusively f
 
 - **Node.js** ≥ 18
 - **npm** ≥ 9
-- **MongoDB** instance (local or Atlas)
+- **PostgreSQL** instance (local or managed)
 
 ### 1. Clone the repository
 
@@ -65,10 +65,10 @@ Create a `.env.local` file in the project root:
 
 ```env
 # ── Database ──
-DATABASE_URL=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/<db>
+DATABASE_URL=postgresql://<user>:<password>@localhost:5432/leaddesk?schema=public
 
 # ── Authentication (BetterAuth) ──
-BETTER_AUTH_SECRET=your-secret-key
+BETTER_AUTH_SECRET=replace-with-a-unique-random-secret-at-least-32-characters
 BETTER_AUTH_URL=http://localhost:3000
 
 # ── Email (Resend / SMTP) ──
